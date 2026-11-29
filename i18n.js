@@ -106,6 +106,7 @@ export const STRINGS = {
       dinosaur: 'Dinosaur Jungle',
       ice: 'Ice Kingdom',
       neon: 'Neon Arcade',
+      medieval: 'Medieval Kingdom',
     },
 
     // About

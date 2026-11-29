@@ -33,8 +33,18 @@ tags; opening names, moves and positions). Lichess is not affiliated with this p
 ## This project's own files
 
 The game code, the coach sentences, the coach pictures (`avatars/`), the icons, and the themes
-with their pieces and decorations (`themes.css`, and `pieces/` apart from `pieces/classic/`) were
-made for this project and are released under GPL-3.0 with the rest of it.
+with their decorations (`themes.css`) were made for this project and are released under GPL-3.0
+with the rest of it.
+
+The piece sets of the themes (`pieces/` apart from `pieces/classic/`: Wizard Academy, Dragons &
+Dungeons, Christmas, Halloween, Space, Pirates & Ocean, Dinosaur Jungle, Ice Kingdom, Neon Arcade
+and Medieval Kingdom) are pictures generated for this project with an AI image generator
+(ChatGPT), one picture of twelve pieces per theme. They were cut into separate pieces, cleaned
+(transparent background, trimmed, the same base line and size within each set) and saved as
+256 × 256 WebP files with PNG copies for browsers without WebP. They are released under GPL-3.0
+with the rest of the project. The source pictures they were cut from are kept in `pieces/gpt/`;
+the website does not use them, and they are left out of `source.zip` and of the upload
+(`.vercelignore`).
 
 `pieces/classic/` holds the cburnett pieces from `chessground.cburnett.css` (listed above), saved as
 separate files so the Classic theme can use them; the pictures are unchanged.

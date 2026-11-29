@@ -16,6 +16,32 @@
 .cg-wrap piece.rook.black { background-image: var(--bR); }
 .cg-wrap piece.queen.black { background-image: var(--bQ); }
 .cg-wrap piece.king.black { background-image: var(--bK); }
+/* Outlines and shadows that keep the pieces clear on their squares (and the two sides apart), set per
+   theme below. A variable, so the cards in the theme picker use their own theme's values. */
+.cg-wrap piece.white { filter: var(--w-filter, none); }
+.cg-wrap piece.black { filter: var(--b-filter, none); }
+:root, [data-theme] {
+  --piece-shadow: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+  --w-filter: var(--piece-shadow); --b-filter: var(--piece-shadow);
+}
+[data-theme="classic"] { --w-filter: none; --b-filter: none; }
+[data-theme="wizard"] { --b-filter: drop-shadow(0 0 1px rgba(246, 230, 180, 0.9)) var(--piece-shadow); }
+[data-theme="dragons"] {
+  --w-filter: drop-shadow(0 0 1px rgba(40, 28, 18, 0.85)) var(--piece-shadow);
+  --b-filter: drop-shadow(0 0 1px rgba(255, 240, 220, 0.7)) var(--piece-shadow);
+}
+[data-theme="halloween"] { --b-filter: drop-shadow(0 0 1px rgba(255, 190, 120, 0.9)) var(--piece-shadow); }
+[data-theme="space"] { --b-filter: drop-shadow(0 0 1px rgba(190, 225, 255, 0.9)) var(--piece-shadow); }
+[data-theme="dinosaur"] {
+  --w-filter: drop-shadow(0 0 1px rgba(255, 248, 220, 0.95)) var(--piece-shadow);
+  --b-filter: drop-shadow(0 0 1px rgba(26, 20, 8, 0.95)) drop-shadow(0 0 1px rgba(26, 20, 8, 0.6)) var(--piece-shadow);
+}
+[data-theme="ice"] { --w-filter: drop-shadow(0 0 1px rgba(20, 40, 80, 0.85)) var(--piece-shadow); }
+[data-theme="neon"] {
+  --w-filter: drop-shadow(0 0 2px rgba(47, 243, 255, 0.8));
+  --b-filter: drop-shadow(0 0 2px rgba(182, 255, 60, 0.8));
+}
+[data-theme="medieval"] { --w-filter: drop-shadow(0 0 1px rgba(70, 40, 15, 0.6)) var(--piece-shadow); }
 
 [data-theme="classic"] {
   --wP: url('./pieces/classic/wP.svg'); --wN: url('./pieces/classic/wN.svg'); --wB: url('./pieces/classic/wB.svg');
@@ -66,10 +92,10 @@
 
 /* ---------- Wizard Academy: a castle at night, purple and gold ---------- */
 [data-theme="wizard"] {
-  --wP: url('./pieces/wizard/wP.svg'); --wN: url('./pieces/wizard/wN.svg'); --wB: url('./pieces/wizard/wB.svg');
-  --wR: url('./pieces/wizard/wR.svg'); --wQ: url('./pieces/wizard/wQ.svg'); --wK: url('./pieces/wizard/wK.svg');
-  --bP: url('./pieces/wizard/bP.svg'); --bN: url('./pieces/wizard/bN.svg'); --bB: url('./pieces/wizard/bB.svg');
-  --bR: url('./pieces/wizard/bR.svg'); --bQ: url('./pieces/wizard/bQ.svg'); --bK: url('./pieces/wizard/bK.svg');
+  --wP: url('./pieces/wizard/wP.webp'); --wN: url('./pieces/wizard/wN.webp'); --wB: url('./pieces/wizard/wB.webp');
+  --wR: url('./pieces/wizard/wR.webp'); --wQ: url('./pieces/wizard/wQ.webp'); --wK: url('./pieces/wizard/wK.webp');
+  --bP: url('./pieces/wizard/bP.webp'); --bN: url('./pieces/wizard/bN.webp'); --bB: url('./pieces/wizard/bB.webp');
+  --bR: url('./pieces/wizard/bR.webp'); --bQ: url('./pieces/wizard/bQ.webp'); --bK: url('./pieces/wizard/bK.webp');
   --sq-light: #ecd9a0; --sq-dark: #6a4c9c;
   --board-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cdefs%3E%3Cpath id='s' d='M0-.09L.025-.025.09 0 .025.025 0 .09-.025.025-.09 0-.025-.025Z' fill='%23f6dc8a'/%3E%3Cpattern id='p' width='2' height='2' patternUnits='userSpaceOnUse'%3E%3Cuse href='%23s' x='1.84' y='.16'/%3E%3Cuse href='%23s' x='.84' y='1.16'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='8' height='8' fill='url(%23p)' opacity='.6'/%3E%3C/svg%3E");
   --last-move: rgba(90, 210, 255, 0.45); --selected: rgba(90, 210, 255, 0.6);
@@ -110,10 +136,10 @@
 
 /* ---------- Dragons & Dungeons: stone, torches and dragon scales ---------- */
 [data-theme="dragons"] {
-  --wP: url('./pieces/dragons/wP.svg'); --wN: url('./pieces/dragons/wN.svg'); --wB: url('./pieces/dragons/wB.svg');
-  --wR: url('./pieces/dragons/wR.svg'); --wQ: url('./pieces/dragons/wQ.svg'); --wK: url('./pieces/dragons/wK.svg');
-  --bP: url('./pieces/dragons/bP.svg'); --bN: url('./pieces/dragons/bN.svg'); --bB: url('./pieces/dragons/bB.svg');
-  --bR: url('./pieces/dragons/bR.svg'); --bQ: url('./pieces/dragons/bQ.svg'); --bK: url('./pieces/dragons/bK.svg');
+  --wP: url('./pieces/dragons/wP.webp'); --wN: url('./pieces/dragons/wN.webp'); --wB: url('./pieces/dragons/wB.webp');
+  --wR: url('./pieces/dragons/wR.webp'); --wQ: url('./pieces/dragons/wQ.webp'); --wK: url('./pieces/dragons/wK.webp');
+  --bP: url('./pieces/dragons/bP.webp'); --bN: url('./pieces/dragons/bN.webp'); --bB: url('./pieces/dragons/bB.webp');
+  --bR: url('./pieces/dragons/bR.webp'); --bQ: url('./pieces/dragons/bQ.webp'); --bK: url('./pieces/dragons/bK.webp');
   --sq-light: #cbc3b4; --sq-dark: #7b7167;
   /* Stone slabs: mortar lines between the squares. */
   --board-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' preserveAspectRatio='none'%3E%3Cpath d='M10 0V80M20 0V80M30 0V80M40 0V80M50 0V80M60 0V80M70 0V80M0 10H80M0 20H80M0 30H80M0 40H80M0 50H80M0 60H80M0 70H80' stroke='%23302820' stroke-width='.5' opacity='.45'/%3E%3C/svg%3E");
@@ -154,8 +180,8 @@
 /* ===== Christmas, Halloween, Space, Pirates & Ocean, Dinosaur Jungle, Ice Kingdom, Neon Arcade ===== */
 /* ---------- Christmas: snow, lights and trees, a red and green board ---------- */
 [data-theme="christmas"] {
-  --wP: url('./pieces/christmas/wP.svg'); --wN: url('./pieces/christmas/wN.svg'); --wB: url('./pieces/christmas/wB.svg'); --wR: url('./pieces/christmas/wR.svg'); --wQ: url('./pieces/christmas/wQ.svg'); --wK: url('./pieces/christmas/wK.svg');
-  --bP: url('./pieces/christmas/bP.svg'); --bN: url('./pieces/christmas/bN.svg'); --bB: url('./pieces/christmas/bB.svg'); --bR: url('./pieces/christmas/bR.svg'); --bQ: url('./pieces/christmas/bQ.svg'); --bK: url('./pieces/christmas/bK.svg');
+  --wP: url('./pieces/christmas/wP.webp'); --wN: url('./pieces/christmas/wN.webp'); --wB: url('./pieces/christmas/wB.webp'); --wR: url('./pieces/christmas/wR.webp'); --wQ: url('./pieces/christmas/wQ.webp'); --wK: url('./pieces/christmas/wK.webp');
+  --bP: url('./pieces/christmas/bP.webp'); --bN: url('./pieces/christmas/bN.webp'); --bB: url('./pieces/christmas/bB.webp'); --bR: url('./pieces/christmas/bR.webp'); --bQ: url('./pieces/christmas/bQ.webp'); --bK: url('./pieces/christmas/bK.webp');
   --sq-light: #f2cfc6;
   --sq-dark: #3f7d50;
   --last-move: rgba(244, 196, 48, 0.55);
@@ -201,8 +227,8 @@
 
 /* ---------- Halloween: an orange and black board, pumpkins and bats ---------- */
 [data-theme="halloween"] {
-  --wP: url('./pieces/halloween/wP.svg'); --wN: url('./pieces/halloween/wN.svg'); --wB: url('./pieces/halloween/wB.svg'); --wR: url('./pieces/halloween/wR.svg'); --wQ: url('./pieces/halloween/wQ.svg'); --wK: url('./pieces/halloween/wK.svg');
-  --bP: url('./pieces/halloween/bP.svg'); --bN: url('./pieces/halloween/bN.svg'); --bB: url('./pieces/halloween/bB.svg'); --bR: url('./pieces/halloween/bR.svg'); --bQ: url('./pieces/halloween/bQ.svg'); --bK: url('./pieces/halloween/bK.svg');
+  --wP: url('./pieces/halloween/wP.webp'); --wN: url('./pieces/halloween/wN.webp'); --wB: url('./pieces/halloween/wB.webp'); --wR: url('./pieces/halloween/wR.webp'); --wQ: url('./pieces/halloween/wQ.webp'); --wK: url('./pieces/halloween/wK.webp');
+  --bP: url('./pieces/halloween/bP.webp'); --bN: url('./pieces/halloween/bN.webp'); --bB: url('./pieces/halloween/bB.webp'); --bR: url('./pieces/halloween/bR.webp'); --bQ: url('./pieces/halloween/bQ.webp'); --bK: url('./pieces/halloween/bK.webp');
   --sq-light: #f0a34a;
   --sq-dark: #463656;
   --last-move: rgba(166, 240, 74, 0.45);
@@ -251,8 +277,8 @@
 
 /* ---------- Space: stars, planets and a board like a spaceship panel ---------- */
 [data-theme="space"] {
-  --wP: url('./pieces/space/wP.svg'); --wN: url('./pieces/space/wN.svg'); --wB: url('./pieces/space/wB.svg'); --wR: url('./pieces/space/wR.svg'); --wQ: url('./pieces/space/wQ.svg'); --wK: url('./pieces/space/wK.svg');
-  --bP: url('./pieces/space/bP.svg'); --bN: url('./pieces/space/bN.svg'); --bB: url('./pieces/space/bB.svg'); --bR: url('./pieces/space/bR.svg'); --bQ: url('./pieces/space/bQ.svg'); --bK: url('./pieces/space/bK.svg');
+  --wP: url('./pieces/space/wP.webp'); --wN: url('./pieces/space/wN.webp'); --wB: url('./pieces/space/wB.webp'); --wR: url('./pieces/space/wR.webp'); --wQ: url('./pieces/space/wQ.webp'); --wK: url('./pieces/space/wK.webp');
+  --bP: url('./pieces/space/bP.webp'); --bN: url('./pieces/space/bN.webp'); --bB: url('./pieces/space/bB.webp'); --bR: url('./pieces/space/bR.webp'); --bQ: url('./pieces/space/bQ.webp'); --bK: url('./pieces/space/bK.webp');
   --sq-light: #c3ccd8;
   --sq-dark: #4b5b75;
   --board-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cdefs%3E%3Cpattern id='p' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Crect x='.05' y='.05' width='.9' height='.9' rx='.04' fill='none' stroke='%230c1424' stroke-opacity='.35' stroke-width='.03'/%3E%3Crect x='.08' y='.08' width='.84' height='.84' rx='.03' fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='.02'/%3E%3Cg fill='%230c1424' fill-opacity='.35'%3E%3Ccircle cx='.13' cy='.13' r='.025'/%3E%3Ccircle cx='.87' cy='.13' r='.025'/%3E%3Ccircle cx='.13' cy='.87' r='.025'/%3E%3Ccircle cx='.87' cy='.87' r='.025'/%3E%3C/g%3E%3C/pattern%3E%3C/defs%3E%3Crect width='8' height='8' fill='url(%23p)'/%3E%3C/svg%3E");
@@ -294,8 +320,8 @@
 
 /* ---------- Pirates & Ocean: a wooden deck, a treasure map and waves ---------- */
 [data-theme="pirates"] {
-  --wP: url('./pieces/pirates/wP.svg'); --wN: url('./pieces/pirates/wN.svg'); --wB: url('./pieces/pirates/wB.svg'); --wR: url('./pieces/pirates/wR.svg'); --wQ: url('./pieces/pirates/wQ.svg'); --wK: url('./pieces/pirates/wK.svg');
-  --bP: url('./pieces/pirates/bP.svg'); --bN: url('./pieces/pirates/bN.svg'); --bB: url('./pieces/pirates/bB.svg'); --bR: url('./pieces/pirates/bR.svg'); --bQ: url('./pieces/pirates/bQ.svg'); --bK: url('./pieces/pirates/bK.svg');
+  --wP: url('./pieces/pirates/wP.webp'); --wN: url('./pieces/pirates/wN.webp'); --wB: url('./pieces/pirates/wB.webp'); --wR: url('./pieces/pirates/wR.webp'); --wQ: url('./pieces/pirates/wQ.webp'); --wK: url('./pieces/pirates/wK.webp');
+  --bP: url('./pieces/pirates/bP.webp'); --bN: url('./pieces/pirates/bN.webp'); --bB: url('./pieces/pirates/bB.webp'); --bR: url('./pieces/pirates/bR.webp'); --bQ: url('./pieces/pirates/bQ.webp'); --bK: url('./pieces/pirates/bK.webp');
   --sq-light: #e6c595;
   --sq-dark: #9a6a3c;
   --board-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cdefs%3E%3Cpattern id='p' width='4' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 .02H4M0 .5H4' stroke='%233a2412' stroke-opacity='.35' stroke-width='.035'/%3E%3Cpath d='M1.5 .02V.5M3.3 .5V1' stroke='%233a2412' stroke-opacity='.35' stroke-width='.035'/%3E%3Cg fill='%233a2412' fill-opacity='.4'%3E%3Ccircle cx='1.42' cy='.26' r='.03'/%3E%3Ccircle cx='1.58' cy='.26' r='.03'/%3E%3Ccircle cx='3.22' cy='.75' r='.03'/%3E%3Ccircle cx='3.38' cy='.75' r='.03'/%3E%3C/g%3E%3C/pattern%3E%3C/defs%3E%3Crect width='8' height='8' fill='url(%23p)'/%3E%3C/svg%3E");
@@ -342,8 +368,8 @@
 
 /* ---------- Dinosaur Jungle: leaves, rocks and footprints ---------- */
 [data-theme="dinosaur"] {
-  --wP: url('./pieces/dinosaur/wP.svg'); --wN: url('./pieces/dinosaur/wN.svg'); --wB: url('./pieces/dinosaur/wB.svg'); --wR: url('./pieces/dinosaur/wR.svg'); --wQ: url('./pieces/dinosaur/wQ.svg'); --wK: url('./pieces/dinosaur/wK.svg');
-  --bP: url('./pieces/dinosaur/bP.svg'); --bN: url('./pieces/dinosaur/bN.svg'); --bB: url('./pieces/dinosaur/bB.svg'); --bR: url('./pieces/dinosaur/bR.svg'); --bQ: url('./pieces/dinosaur/bQ.svg'); --bK: url('./pieces/dinosaur/bK.svg');
+  --wP: url('./pieces/dinosaur/wP.webp'); --wN: url('./pieces/dinosaur/wN.webp'); --wB: url('./pieces/dinosaur/wB.webp'); --wR: url('./pieces/dinosaur/wR.webp'); --wQ: url('./pieces/dinosaur/wQ.webp'); --wK: url('./pieces/dinosaur/wK.webp');
+  --bP: url('./pieces/dinosaur/bP.webp'); --bN: url('./pieces/dinosaur/bN.webp'); --bB: url('./pieces/dinosaur/bB.webp'); --bR: url('./pieces/dinosaur/bR.webp'); --bQ: url('./pieces/dinosaur/bQ.webp'); --bK: url('./pieces/dinosaur/bK.webp');
   --sq-light: #ddcc9c;
   --sq-dark: #6b8a45;
   --last-move: rgba(255, 196, 60, 0.55);
@@ -391,8 +417,8 @@
 
 /* ---------- Ice Kingdom: an ice board, snowflakes and the northern lights ---------- */
 [data-theme="ice"] {
-  --wP: url('./pieces/ice/wP.svg'); --wN: url('./pieces/ice/wN.svg'); --wB: url('./pieces/ice/wB.svg'); --wR: url('./pieces/ice/wR.svg'); --wQ: url('./pieces/ice/wQ.svg'); --wK: url('./pieces/ice/wK.svg');
-  --bP: url('./pieces/ice/bP.svg'); --bN: url('./pieces/ice/bN.svg'); --bB: url('./pieces/ice/bB.svg'); --bR: url('./pieces/ice/bR.svg'); --bQ: url('./pieces/ice/bQ.svg'); --bK: url('./pieces/ice/bK.svg');
+  --wP: url('./pieces/ice/wP.webp'); --wN: url('./pieces/ice/wN.webp'); --wB: url('./pieces/ice/wB.webp'); --wR: url('./pieces/ice/wR.webp'); --wQ: url('./pieces/ice/wQ.webp'); --wK: url('./pieces/ice/wK.webp');
+  --bP: url('./pieces/ice/bP.webp'); --bN: url('./pieces/ice/bN.webp'); --bB: url('./pieces/ice/bB.webp'); --bR: url('./pieces/ice/bR.webp'); --bQ: url('./pieces/ice/bQ.webp'); --bK: url('./pieces/ice/bK.webp');
   --sq-light: #d3e8f5;
   --sq-dark: #79acd3;
   --board-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cg stroke='%23ffffff' stroke-opacity='.28' stroke-width='.05' stroke-linecap='round'%3E%3Cpath d='M.2 1.4L1.4 .2M2.3 1.6L3.6 .3M4.6 1.2L5.6 .2M6.3 1.7L7.7 .3M.4 3.6L1.6 2.4M2.6 3.7L3.8 2.5M4.4 3.5L5.7 2.2M6.5 3.6L7.6 2.5M.3 5.7L1.5 4.5M2.4 5.6L3.6 4.4M4.6 5.8L5.8 4.6M6.4 5.5L7.6 4.3M.5 7.6L1.7 6.4M2.3 7.7L3.5 6.5M4.5 7.5L5.7 6.3M6.6 7.7L7.7 6.6'/%3E%3C/g%3E%3C/svg%3E");
@@ -440,8 +466,8 @@
 
 /* ---------- Neon Arcade: a dark screen, glowing lines and pixel pieces ---------- */
 [data-theme="neon"] {
-  --wP: url('./pieces/neon/wP.svg'); --wN: url('./pieces/neon/wN.svg'); --wB: url('./pieces/neon/wB.svg'); --wR: url('./pieces/neon/wR.svg'); --wQ: url('./pieces/neon/wQ.svg'); --wK: url('./pieces/neon/wK.svg');
-  --bP: url('./pieces/neon/bP.svg'); --bN: url('./pieces/neon/bN.svg'); --bB: url('./pieces/neon/bB.svg'); --bR: url('./pieces/neon/bR.svg'); --bQ: url('./pieces/neon/bQ.svg'); --bK: url('./pieces/neon/bK.svg');
+  --wP: url('./pieces/neon/wP.webp'); --wN: url('./pieces/neon/wN.webp'); --wB: url('./pieces/neon/wB.webp'); --wR: url('./pieces/neon/wR.webp'); --wQ: url('./pieces/neon/wQ.webp'); --wK: url('./pieces/neon/wK.webp');
+  --bP: url('./pieces/neon/bP.webp'); --bN: url('./pieces/neon/bN.webp'); --bB: url('./pieces/neon/bB.webp'); --bR: url('./pieces/neon/bR.webp'); --bQ: url('./pieces/neon/bQ.webp'); --bK: url('./pieces/neon/bK.webp');
   --sq-light: #2b2756;
   --sq-dark: #15132e;
   --board-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cg fill='none' stroke='%232ff3ff' stroke-opacity='.35' stroke-width='.035'%3E%3Cpath d='M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8'/%3E%3C/g%3E%3Crect x='.03' y='.03' width='7.94' height='7.94' fill='none' stroke='%23ff4fd8' stroke-width='.06'/%3E%3C/svg%3E");
@@ -479,12 +505,93 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='220' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg stroke='%23ff4fd8' fill='none'%3E%3Cg stroke-width='2' filter='url(%23g)' opacity='.9'%3E%3Cpath d='M0 40H1200'/%3E%3Cpath d='M0 54H1200'/%3E%3Cpath d='M0 72H1200'/%3E%3Cpath d='M0 96H1200'/%3E%3Cpath d='M0 128H1200'/%3E%3Cpath d='M0 170H1200'/%3E%3Cpath d='M0 220H1200'/%3E%3Cpath d='M600 0L-1800 220'/%3E%3Cpath d='M600 0L-1600 220'/%3E%3Cpath d='M600 0L-1400 220'/%3E%3Cpath d='M600 0L-1200 220'/%3E%3Cpath d='M600 0L-1000 220'/%3E%3Cpath d='M600 0L-800 220'/%3E%3Cpath d='M600 0L-600 220'/%3E%3Cpath d='M600 0L-400 220'/%3E%3Cpath d='M600 0L-200 220'/%3E%3Cpath d='M600 0L0 220'/%3E%3Cpath d='M600 0L200 220'/%3E%3Cpath d='M600 0L400 220'/%3E%3Cpath d='M600 0L600 220'/%3E%3Cpath d='M600 0L800 220'/%3E%3Cpath d='M600 0L1000 220'/%3E%3Cpath d='M600 0L1200 220'/%3E%3Cpath d='M600 0L1400 220'/%3E%3Cpath d='M600 0L1600 220'/%3E%3Cpath d='M600 0L1800 220'/%3E%3Cpath d='M600 0L2000 220'/%3E%3Cpath d='M600 0L2200 220'/%3E%3Cpath d='M600 0L2400 220'/%3E%3Cpath d='M600 0L2600 220'/%3E%3Cpath d='M600 0L2800 220'/%3E%3Cpath d='M600 0L3000 220'/%3E%3C/g%3E%3Cpath d='M0 40H1200' stroke='%232ff3ff' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E"); background-size: 100% 220px;
 }
 @media (max-width: 900px) { [data-theme="neon"] body::before { height: 110px; background-size: 100% 110px; opacity: 0.35; } }
-[data-theme="neon"] .cg-wrap piece.white { filter: drop-shadow(0 0 2px rgba(47, 243, 255, 0.8)); }
-[data-theme="neon"] .cg-wrap piece.black { filter: drop-shadow(0 0 2px rgba(255, 79, 216, 0.85)); }
 [data-theme="neon"] h1 { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.04em; text-shadow: 0 0 8px rgba(255, 79, 216, 0.7); }
 [data-theme="neon"] .board-wrap .board { box-shadow: 0 0 0 3px #2ff3ff, 0 0 18px rgba(47, 243, 255, 0.55); }
 @media (max-width: 600px) { [data-theme="neon"] h1 { font-family: inherit; letter-spacing: -0.01em; } }
 /* ===== End of these seven themes ===== */
+
+/* ---------- Medieval Kingdom: a castle hall, heraldic banners, ivory and gold against obsidian and silver ---------- */
+[data-theme="medieval"] {
+  --wP: url('./pieces/medieval/wP.webp'); --wN: url('./pieces/medieval/wN.webp'); --wB: url('./pieces/medieval/wB.webp'); --wR: url('./pieces/medieval/wR.webp'); --wQ: url('./pieces/medieval/wQ.webp'); --wK: url('./pieces/medieval/wK.webp');
+  --bP: url('./pieces/medieval/bP.webp'); --bN: url('./pieces/medieval/bN.webp'); --bB: url('./pieces/medieval/bB.webp'); --bR: url('./pieces/medieval/bR.webp'); --bQ: url('./pieces/medieval/bQ.webp'); --bK: url('./pieces/medieval/bK.webp');
+  --sq-light: #e4d4b0;
+  --sq-dark: #8e5a44;
+  --board-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cdefs%3E%3Cpattern id='p' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Crect x='.04' y='.04' width='.92' height='.92' fill='none' stroke='%233a2010' stroke-opacity='.18' stroke-width='.03'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='8' height='8' fill='url(%23p)'/%3E%3C/svg%3E");
+  --last-move: rgba(70, 150, 235, 0.45);
+  --selected: rgba(70, 150, 235, 0.62);
+  --dest: rgba(40, 120, 225, 0.95);
+  --dest-ring: rgba(255, 248, 230, 0.85);
+  --shape-edge: rgba(255, 255, 255, 0.95);
+  --coord-light: #6b3a28;
+  --coord-dark: #f6ead0;
+  --frame: #c9a24a;
+  --bg: #26100f;
+  --panel: #3a1a1c;
+  --ink: #f8ecd8;
+  --muted: #d4b8a0;
+  --line: #5e2e2e;
+  --accent: #e2b450;
+  --accent-ink: #2a1206;
+  --bubble: #47221f;
+  --bubble-line: #6e3a33;
+  --warn: #4a1e1a;
+  --warn-line: #a3513b;
+  --field: #2f1415;
+  --soft: #522a27;
+  --hint-bg: #47221f;
+  --best-bg: #4a3a16;
+  --best-ink: #ffd970;
+  --best-line: #8f712b;
+  --losing: #ff9a7c;
+  --overlay: rgba(38, 16, 15, 0.86);
+  --page-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23e2b450' opacity='.07'%3E%3Cpath transform='translate(30 32) scale(.8)' d='M0-16c-5 5-5 11 0 17 5-6 5-12 0-17zM-1 1c-3-6-12-7-12 0 0 3 3 5 6 3-2-1-2-4 0-4 3 0 5 3 6 6zM1 1c3-6 12-7 12 0 0 3-3 5-6 3 2-1 2-4 0-4-3 0-5 3-6 6zM-7 4h14v3H-7zM-2 7h4l-2 7z'/%3E%3Cpath transform='translate(90 92) scale(.8)' d='M0-16c-5 5-5 11 0 17 5-6 5-12 0-17zM-1 1c-3-6-12-7-12 0 0 3 3 5 6 3-2-1-2-4 0-4 3 0 5 3 6 6zM1 1c3-6 12-7 12 0 0 3-3 5-6 3 2-1 2-4 0-4-3 0-5 3-6 6zM-7 4h14v3H-7zM-2 7h4l-2 7z'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse at 50% 0%, #4a1f20, #26100f 70%);
+}
+/* Two banners hanging at the top corners, and a castle wall along the bottom. */
+[data-theme="medieval"] body::before {
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='200' viewBox='0 0 80 200'%3E%3Crect x='2' y='4' width='76' height='6' rx='3' fill='%23c9a24a'/%3E%3Ccircle cx='4' cy='7' r='4' fill='%23e2b450'/%3E%3Ccircle cx='76' cy='7' r='4' fill='%23e2b450'/%3E%3Cpath d='M10 10h60v170l-30-26-30 26z' fill='%238e1f24'/%3E%3Cpath d='M15 10h50v158l-25-21-25 21z' fill='none' stroke='%23e2b450' stroke-width='2'/%3E%3Cpath transform='translate(40 70) scale(1.3)' d='M0-16c-5 5-5 11 0 17 5-6 5-12 0-17zM-1 1c-3-6-12-7-12 0 0 3 3 5 6 3-2-1-2-4 0-4 3 0 5 3 6 6zM1 1c3-6 12-7 12 0 0 3-3 5-6 3 2-1 2-4 0-4-3 0-5 3-6 6zM-7 4h14v3H-7zM-2 7h4l-2 7z' fill='%23e2b450'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='200' viewBox='0 0 80 200'%3E%3Crect x='2' y='4' width='76' height='6' rx='3' fill='%23c9a24a'/%3E%3Ccircle cx='4' cy='7' r='4' fill='%23e2b450'/%3E%3Ccircle cx='76' cy='7' r='4' fill='%23e2b450'/%3E%3Cpath d='M10 10h60v170l-30-26-30 26z' fill='%238e1f24'/%3E%3Cpath d='M15 10h50v158l-25-21-25 21z' fill='none' stroke='%23e2b450' stroke-width='2'/%3E%3Cpath transform='translate(40 70) scale(1.3)' d='M0-16c-5 5-5 11 0 17 5-6 5-12 0-17zM-1 1c-3-6-12-7-12 0 0 3 3 5 6 3-2-1-2-4 0-4 3 0 5 3 6 6zM1 1c3-6 12-7 12 0 0 3-3 5-6 3 2-1 2-4 0-4-3 0-5 3-6 6zM-7 4h14v3H-7zM-2 7h4l-2 7z' fill='%23e2b450'/%3E%3C/svg%3E");
+  background-position: left 1.5% top 64px, right 1.5% top 64px; background-size: 64px 160px, 64px 160px;
+}
+[data-theme="medieval"] body::after {
+  left: 0; right: 0; bottom: 0; height: 90px; opacity: 0.9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='90' viewBox='0 0 160 90'%3E%3Cpath d='M0 90V34h20V16h24v18h36V16h24v18h36V16h20v74z' fill='%23160909'/%3E%3Cpath d='M0 52H160M0 70H160M30 34V52M110 34V52M70 52V70M150 52V70M30 70V90M110 70V90' stroke='%233a1d1a' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: left bottom; background-size: 160px 90px;
+}
+@media (max-width: 900px) {
+  [data-theme="medieval"] body::before { display: none; }
+  [data-theme="medieval"] body::after { height: 46px; background-size: 82px 46px; opacity: 0.6; }
+}
+
+/* ---------- Browsers without WebP: the PNG copies of the theme pieces (themes.js sets .no-webp) ---------- */
+.no-webp[data-theme="wizard"], .no-webp [data-theme="wizard"] {
+  --wP: url('./pieces/wizard/wP.png'); --wN: url('./pieces/wizard/wN.png'); --wB: url('./pieces/wizard/wB.png'); --wR: url('./pieces/wizard/wR.png'); --wQ: url('./pieces/wizard/wQ.png'); --wK: url('./pieces/wizard/wK.png'); --bP: url('./pieces/wizard/bP.png'); --bN: url('./pieces/wizard/bN.png'); --bB: url('./pieces/wizard/bB.png'); --bR: url('./pieces/wizard/bR.png'); --bQ: url('./pieces/wizard/bQ.png'); --bK: url('./pieces/wizard/bK.png');
+}
+.no-webp[data-theme="dragons"], .no-webp [data-theme="dragons"] {
+  --wP: url('./pieces/dragons/wP.png'); --wN: url('./pieces/dragons/wN.png'); --wB: url('./pieces/dragons/wB.png'); --wR: url('./pieces/dragons/wR.png'); --wQ: url('./pieces/dragons/wQ.png'); --wK: url('./pieces/dragons/wK.png'); --bP: url('./pieces/dragons/bP.png'); --bN: url('./pieces/dragons/bN.png'); --bB: url('./pieces/dragons/bB.png'); --bR: url('./pieces/dragons/bR.png'); --bQ: url('./pieces/dragons/bQ.png'); --bK: url('./pieces/dragons/bK.png');
+}
+.no-webp[data-theme="christmas"], .no-webp [data-theme="christmas"] {
+  --wP: url('./pieces/christmas/wP.png'); --wN: url('./pieces/christmas/wN.png'); --wB: url('./pieces/christmas/wB.png'); --wR: url('./pieces/christmas/wR.png'); --wQ: url('./pieces/christmas/wQ.png'); --wK: url('./pieces/christmas/wK.png'); --bP: url('./pieces/christmas/bP.png'); --bN: url('./pieces/christmas/bN.png'); --bB: url('./pieces/christmas/bB.png'); --bR: url('./pieces/christmas/bR.png'); --bQ: url('./pieces/christmas/bQ.png'); --bK: url('./pieces/christmas/bK.png');
+}
+.no-webp[data-theme="halloween"], .no-webp [data-theme="halloween"] {
+  --wP: url('./pieces/halloween/wP.png'); --wN: url('./pieces/halloween/wN.png'); --wB: url('./pieces/halloween/wB.png'); --wR: url('./pieces/halloween/wR.png'); --wQ: url('./pieces/halloween/wQ.png'); --wK: url('./pieces/halloween/wK.png'); --bP: url('./pieces/halloween/bP.png'); --bN: url('./pieces/halloween/bN.png'); --bB: url('./pieces/halloween/bB.png'); --bR: url('./pieces/halloween/bR.png'); --bQ: url('./pieces/halloween/bQ.png'); --bK: url('./pieces/halloween/bK.png');
+}
+.no-webp[data-theme="space"], .no-webp [data-theme="space"] {
+  --wP: url('./pieces/space/wP.png'); --wN: url('./pieces/space/wN.png'); --wB: url('./pieces/space/wB.png'); --wR: url('./pieces/space/wR.png'); --wQ: url('./pieces/space/wQ.png'); --wK: url('./pieces/space/wK.png'); --bP: url('./pieces/space/bP.png'); --bN: url('./pieces/space/bN.png'); --bB: url('./pieces/space/bB.png'); --bR: url('./pieces/space/bR.png'); --bQ: url('./pieces/space/bQ.png'); --bK: url('./pieces/space/bK.png');
+}
+.no-webp[data-theme="pirates"], .no-webp [data-theme="pirates"] {
+  --wP: url('./pieces/pirates/wP.png'); --wN: url('./pieces/pirates/wN.png'); --wB: url('./pieces/pirates/wB.png'); --wR: url('./pieces/pirates/wR.png'); --wQ: url('./pieces/pirates/wQ.png'); --wK: url('./pieces/pirates/wK.png'); --bP: url('./pieces/pirates/bP.png'); --bN: url('./pieces/pirates/bN.png'); --bB: url('./pieces/pirates/bB.png'); --bR: url('./pieces/pirates/bR.png'); --bQ: url('./pieces/pirates/bQ.png'); --bK: url('./pieces/pirates/bK.png');
+}
+.no-webp[data-theme="dinosaur"], .no-webp [data-theme="dinosaur"] {
+  --wP: url('./pieces/dinosaur/wP.png'); --wN: url('./pieces/dinosaur/wN.png'); --wB: url('./pieces/dinosaur/wB.png'); --wR: url('./pieces/dinosaur/wR.png'); --wQ: url('./pieces/dinosaur/wQ.png'); --wK: url('./pieces/dinosaur/wK.png'); --bP: url('./pieces/dinosaur/bP.png'); --bN: url('./pieces/dinosaur/bN.png'); --bB: url('./pieces/dinosaur/bB.png'); --bR: url('./pieces/dinosaur/bR.png'); --bQ: url('./pieces/dinosaur/bQ.png'); --bK: url('./pieces/dinosaur/bK.png');
+}
+.no-webp[data-theme="ice"], .no-webp [data-theme="ice"] {
+  --wP: url('./pieces/ice/wP.png'); --wN: url('./pieces/ice/wN.png'); --wB: url('./pieces/ice/wB.png'); --wR: url('./pieces/ice/wR.png'); --wQ: url('./pieces/ice/wQ.png'); --wK: url('./pieces/ice/wK.png'); --bP: url('./pieces/ice/bP.png'); --bN: url('./pieces/ice/bN.png'); --bB: url('./pieces/ice/bB.png'); --bR: url('./pieces/ice/bR.png'); --bQ: url('./pieces/ice/bQ.png'); --bK: url('./pieces/ice/bK.png');
+}
+.no-webp[data-theme="neon"], .no-webp [data-theme="neon"] {
+  --wP: url('./pieces/neon/wP.png'); --wN: url('./pieces/neon/wN.png'); --wB: url('./pieces/neon/wB.png'); --wR: url('./pieces/neon/wR.png'); --wQ: url('./pieces/neon/wQ.png'); --wK: url('./pieces/neon/wK.png'); --bP: url('./pieces/neon/bP.png'); --bN: url('./pieces/neon/bN.png'); --bB: url('./pieces/neon/bB.png'); --bR: url('./pieces/neon/bR.png'); --bQ: url('./pieces/neon/bQ.png'); --bK: url('./pieces/neon/bK.png');
+}
+.no-webp[data-theme="medieval"], .no-webp [data-theme="medieval"] {
+  --wP: url('./pieces/medieval/wP.png'); --wN: url('./pieces/medieval/wN.png'); --wB: url('./pieces/medieval/wB.png'); --wR: url('./pieces/medieval/wR.png'); --wQ: url('./pieces/medieval/wQ.png'); --wK: url('./pieces/medieval/wK.png'); --bP: url('./pieces/medieval/bP.png'); --bN: url('./pieces/medieval/bN.png'); --bB: url('./pieces/medieval/bB.png'); --bR: url('./pieces/medieval/bR.png'); --bQ: url('./pieces/medieval/bQ.png'); --bK: url('./pieces/medieval/bK.png');
+}
 
 /* ---------- Theme picker ---------- */
 .theme-btn {
