@@ -3,7 +3,8 @@
 //
 //   node scripts/make-source-zip.mjs
 //
-// Left out: node_modules, Git and Vercel folders, test files, screenshots and source.zip itself.
+// Left out: node_modules, Git and Vercel folders, test files, screenshots, source.zip itself, and
+// pieces/gpt (the source pictures the theme pieces were cut from; the site does not use them).
 // Run it again after changing any file, so the download matches the site.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'source.zip');
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '.vercel', 'test', 'tests', '__tests__', 'screenshots', 'shots']);
+const SKIP_PATHS = new Set(['pieces/gpt']);
 const SKIP_FILES = [
   /^source\.zip$/i,
   /\.(test|spec)\.[cm]?js$/i, // test files
@@ -26,7 +28,7 @@ function listFiles(dir, base = '') {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     const rel = base ? `${base}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) out.push(...listFiles(path.join(dir, entry.name), rel));
+      if (!SKIP_DIRS.has(entry.name) && !SKIP_PATHS.has(rel)) out.push(...listFiles(path.join(dir, entry.name), rel));
     } else if (entry.isFile() && !SKIP_FILES.some((re) => re.test(entry.name))) {
       out.push(rel);
     }
