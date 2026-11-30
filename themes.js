@@ -20,14 +20,6 @@ export const DEFAULT_THEME = 'classic';
 
 let current = DEFAULT_THEME;
 
-// The theme pieces are WebP pictures; a browser that cannot show WebP (with transparency) gets the
-// PNG copies instead (themes.css, .no-webp). This 1×1 test picture is checked once, at start.
-const webpTest = new Image();
-const noWebp = () => document.documentElement.classList.add('no-webp');
-webpTest.onload = () => { if (webpTest.width !== 1) noWebp(); };
-webpTest.onerror = noWebp;
-webpTest.src = 'data:image/webp;base64,UklGRkoAAABXRUJQVlA4WAoAAAAQAAAAAAAAAAAAQUxQSAwAAAARBxAR/Q9ERP8DAABWUDggGAAAABQBAJ0BKgEAAQAAAP4AAA3AAP7mtQAAAA==';
-
 // A 4×4 corner of a board for each card: every kind of piece in both colours.
 const MINI = [
   ['bR', 'bN', 'bQ', 'bK'],

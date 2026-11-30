@@ -31,8 +31,8 @@ play against the computer with a friendly coach, or solve chess puzzles.
 - **Eleven themes** (button *Theme*): Classic, Wizard Academy, Dragons & Dungeons, Christmas,
   Halloween, Space, Pirates & Ocean, Dinosaur Jungle, Ice Kingdom, Neon Arcade and Medieval Kingdom.
   Each one changes the board, the page, the buttons and panels, and has its own set of pieces
-  (Classic: the cburnett pieces; the other themes: illustrated pieces, see
-  [CREDITS.md](CREDITS.md)). The look changes at
+  (Classic: the cburnett pieces; the other themes: the same cburnett shapes in the theme's colours,
+  with one small accent, see [CREDITS.md](CREDITS.md)). The look changes at
   once, even in the middle of a game; it is not saved, so the page always
   opens with Classic.
 - **Five coaches** with faces that change with the game, and a voice (the device's own British
@@ -246,7 +246,7 @@ files. They switch over the next time the page is opened.
 |---|---|
 | `index.html`, `style.css` | The page |
 | `themes.js`, `themes.css` | The eleven themes: colours of the page and board, decorations and piece sets |
-| `pieces/` | The piece pictures of each theme: `classic/` holds the cburnett pieces (SVG), the other folders 256 × 256 WebP pictures with PNG copies for browsers without WebP. `pieces/gpt/` holds only the source pictures they were cut from (not part of the website) |
+| `pieces/` | The piece pictures of each theme (SVG): `classic/` holds the cburnett pieces, the other folders recoloured copies of them. `pieces/gpt/` holds earlier AI-generated pictures that are no longer used (not part of the website) |
 | `app.js` | The game against the computer, the coach, the opponent, help levels, hint, undo |
 | `opponents.js` | The ten opponents: strength level, playing style, favourite openings, voice |
 | `puzzles.js` | Puzzle mode and the Easy / Medium / Hard levels |

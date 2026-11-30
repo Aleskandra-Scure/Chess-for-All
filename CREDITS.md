@@ -17,7 +17,7 @@ Their licences were checked in their packages (`node_modules`) and at their sour
 |---|---|---|---|---|
 | [Stockfish.js](https://github.com/nmrugg/stockfish.js) (WASM build of [Stockfish](https://github.com/official-stockfish/Stockfish)), lite single-threaded engine | 19.0.1 | `vendor/stockfish/` | Stockfish.js © 2026 Chess.com, LLC (Nathan Rugg); Stockfish © T. Romstad, M. Costalba, J. Kiiski, G. Linscott and other contributors; neural network by Chris Bao (sscg13) | GPL-3.0 (`"license": "GPL-3.0"` in its package.json; full text in `vendor/stockfish/Copying.txt`) |
 | [Chessground](https://github.com/lichess-org/chessground) (the board) | 9.2.1 | `vendor/chessground/*.js`, `chessground.base.css`, `chessground.brown.css` | the lichess.org authors | GPL-3.0-or-later (`"license": "GPL-3.0-or-later"` in its package.json; full text in `vendor/chessground/LICENSE`) |
-| cburnett chess pieces, inside `chessground.cburnett.css` | – | `vendor/chessground/chessground.cburnett.css`, `pieces/classic/` | [Colin M.L. Burnett](https://en.wikipedia.org/wiki/User:Cburnett) | GPL-2.0-or-later (as listed for `public/piece/cburnett` in [lichess COPYING.md](https://github.com/lichess-org/lila/blob/master/COPYING.md)); used here under GPL-3.0 |
+| cburnett chess pieces, inside `chessground.cburnett.css` | – | `vendor/chessground/chessground.cburnett.css`, `pieces/classic/`; recoloured in the theme sets in `pieces/` (see below) | [Colin M.L. Burnett](https://en.wikipedia.org/wiki/User:Cburnett) | GPL-2.0-or-later (as listed for `public/piece/cburnett` in [lichess COPYING.md](https://github.com/lichess-org/lila/blob/master/COPYING.md)); used here under GPL-3.0 |
 | [chess.js](https://github.com/jhlywa/chess.js) (chess rules) | 1.4.0 | `vendor/chess.js/chess.js` | © 2025 Jeff Hlywa | BSD-2-Clause (`"license": "BSD-2-Clause"` in its package.json; full text in `vendor/chess.js/LICENSE`) |
 
 ## Data
@@ -38,13 +38,22 @@ with the rest of it.
 
 The piece sets of the themes (`pieces/` apart from `pieces/classic/`: Wizard Academy, Dragons &
 Dungeons, Christmas, Halloween, Space, Pirates & Ocean, Dinosaur Jungle, Ice Kingdom, Neon Arcade
-and Medieval Kingdom) are pictures generated for this project with an AI image generator
-(ChatGPT), one picture of twelve pieces per theme. They were cut into separate pieces, cleaned
-(transparent background, trimmed, the same base line and size within each set) and saved as
-256 × 256 WebP files with PNG copies for browsers without WebP. They are released under GPL-3.0
-with the rest of the project. The source pictures they were cut from are kept in `pieces/gpt/`;
-the website does not use them, and they are left out of `source.zip` and of the upload
-(`.vercelignore`).
+and Medieval Kingdom) are **based on the cburnett pieces** by Colin M.L. Burnett (listed above).
+Each one is a copy of the cburnett SVG with the same shapes and outlines; only the colours were
+changed (fill, a gentle top-to-bottom gradient, outline, the light lines inside the dark pieces),
+and one small accent was added inside the piece (a band, a star, a glow, a snow cap, a light, a
+patch of moss or a snowflake; Neon Arcade has none). Adapted for this project in 2026.
+
+Licence of the cburnett pieces: Colin M.L. Burnett published them on Wikimedia Commons (for
+example [File:Chess_nlt45.svg](https://commons.wikimedia.org/wiki/File:Chess_nlt45.svg)) under a
+choice of licences: GFDL 1.2 or later, CC BY-SA 3.0, BSD (3-clause) and GPL 2 or later; all of them
+allow changed versions. lichess lists them as GPL-2.0-or-later. This project uses them, and
+distributes the changed theme sets, under **GPL-3.0** (allowed by "GPL 2 or later"), keeping this
+notice of the author and of the changes.
+
+`pieces/gpt/` holds pictures generated earlier with an AI image generator (ChatGPT) that the themes
+used before; the website no longer uses them, and they are left out of `source.zip` and of the
+upload (`.vercelignore`).
 
 `pieces/classic/` holds the cburnett pieces from `chessground.cburnett.css` (listed above), saved as
 separate files so the Classic theme can use them; the pictures are unchanged.
