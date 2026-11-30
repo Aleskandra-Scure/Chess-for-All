@@ -4,7 +4,7 @@
 //   node scripts/make-source-zip.mjs
 //
 // Left out: node_modules, Git and Vercel folders, test files, screenshots, source.zip itself, and
-// pieces/gpt (the source pictures the theme pieces were cut from; the site does not use them).
+// pieces/gpt (earlier AI pictures of theme pieces; the site does not use them).
 // Run it again after changing any file, so the download matches the site.
 import fs from 'node:fs';
 import path from 'node:path';
